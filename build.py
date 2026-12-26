@@ -12,7 +12,8 @@ def build(output: Path):
     # Allowlist prevents accidentally including private samples in the portable kit.
     files = {name: (SKILL / name).read_bytes() for name in (
         "SKILL.md", "agents/openai.yaml", "references/orca.md", "references/pocket.txt",
-        "references/creator.md", "references/learning.md", "scripts/shortlist.py"
+        "references/creator.md", "references/learning.md",
+        "references/examples.md", "scripts/shortlist.py"
     )}
     files["LICENSE"] = (SKILL.parent / "LICENSE").read_bytes()
     if output.exists():

@@ -14,7 +14,7 @@ class PackageTests(unittest.TestCase):
     def test_portable_bundle(self):
         expected = {"LICENSE", "SKILL.md", "agents/openai.yaml", "references/learning.md",
                     "references/orca.md", "references/pocket.txt",
-                    "references/creator.md", "scripts/shortlist.py"}
+                    "references/creator.md", "references/examples.md", "scripts/shortlist.py"}
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "new"
             build(output)
@@ -29,6 +29,19 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual((output / name).read_bytes(), (SKILL / "references" / ref).read_bytes())
             with self.assertRaises(FileExistsError):
                 build(output)
+
+    def test_readme_examples(self):
+        readme = (SKILL.parent / "README.md").read_text(encoding="utf-8")
+        examples = (SKILL / "references/examples.md").read_text(encoding="utf-8")
+        sections = examples.split("\n## ")[1:]
+        self.assertTrue(sections)
+        for section in sections:
+            title = section.splitlines()[0]
+            anchor = title.replace("·", "").replace(" ", "-")
+            with self.subTest(title=title):
+                self.assertIn("bot-designer/references/examples.md#" + anchor, readme)
+                self.assertRegex(section, r"```text\n[^`]+\n```")
+                self.assertGreaterEqual(section.count("**我**"), 2)
 
     def test_reference_links_are_local(self):
         for doc in SKILL.rglob("*.md"):
