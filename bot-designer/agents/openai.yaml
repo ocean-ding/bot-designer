@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bot 设计师"
+  short_description: "从具体任务、样稿或旧配置设计可迁移的 Bot，试答并核对权限"
+  default_prompt: "用 $bot-designer 根据我下面的需求创建一份可试用的 Bot，给我看它遇到分歧时会怎么做。"
